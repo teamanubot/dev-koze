@@ -14,7 +14,7 @@ class Akun extends Authenticatable
     protected $guard = 'akun';  // guard kustom
 
     protected $fillable = [
-        'nama',
+        'name',
         'nomor',
         'agama',
         'email',
@@ -38,18 +38,18 @@ class Akun extends Authenticatable
         return $this->hasMany(PaymentTransaction::class);
     }
 
-    public function dataPenyewaBots()
-    {
-        return $this->hasMany(DataPenyewaKost::class);
-    }
-
     public function penghunis()
     {
         return $this->hasMany(Penghuni::class);
-    }
+    }   
 
     public function feedbacks()
     {
         return $this->hasMany(Feedback::class);
+    }
+
+    public function getFilamentName(): string
+    {
+        return $this->nama   ?? $this->email; // atau field lain yang kamu punya
     }
 }

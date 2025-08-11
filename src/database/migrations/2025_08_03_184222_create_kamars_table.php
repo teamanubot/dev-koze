@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('pemilik_id')->constrained('pemiliks')->onDelete('cascade');
             $table->foreignId('unit_id')->constrained('units')->onDelete('cascade');
-            $table->string('image');
+            $table->json('image')->nullable();
             $table->string('no_kamar');
             $table->text('deskripsi');
             $table->integer('harga');

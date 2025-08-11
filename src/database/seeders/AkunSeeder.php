@@ -11,7 +11,7 @@ class AkunSeeder extends Seeder
     public function run(): void
     {
         Akun::create([
-            'nama' => 'Akun Satu',
+            'name' => 'Akun Satu',
             'nomor' => '1234567890',
             'agama' => 'Islam',
             'email' => 'akun1@example.com',
@@ -21,12 +21,11 @@ class AkunSeeder extends Seeder
             'hubungan_rekan' => 'teman',
             'kendaraan' => 'punya',
             'plat_kendaraan' => 'B1234XYZ',
-            'verifikasi_pemilik' => 'none',
             'password' => Hash::make('password'),
         ]);
 
         Akun::create([
-            'nama' => 'Akun Dua',
+            'name' => 'Akun Dua',
             'nomor' => '9876543210',
             'agama' => 'Kristen',
             'email' => 'akun2@example.com',
@@ -36,7 +35,20 @@ class AkunSeeder extends Seeder
             'hubungan_rekan' => 'orangtua',
             'kendaraan' => 'tidak punya',
             'plat_kendaraan' => null,
-            'verifikasi_pemilik' => 'none',
+            'password' => Hash::make('password'),
+        ]);
+
+        Akun::create([
+            'name' => 'Rivai',
+            'nomor' => '08129735541',
+            'agama' => 'Kristen',
+            'email' => 'rivaimunthe02@gmail.com',
+            'tempat_lahir' => 'Tangerang',
+            'tanggal_lahir' => '2002-10-02',
+            'kontak_rekan' => '0812121',
+            'hubungan_rekan' => 'orangtua',
+            'kendaraan' => 'tidak punya',
+            'plat_kendaraan' => null,   
             'password' => Hash::make('password'),
         ]);
     }

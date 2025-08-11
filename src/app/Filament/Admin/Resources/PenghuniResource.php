@@ -27,7 +27,7 @@ class PenghuniResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('akun_id')
                             ->label('Akun Penghuni')
-                            ->relationship('akun', 'nama')
+                            ->relationship('akun', 'name')
                             ->searchable()
                             ->preload()
                             ->required(),
@@ -45,6 +45,13 @@ class PenghuniResource extends Resource
                             ->searchable()
                             ->preload()
                             ->required(),
+
+                        Forms\Components\Select::make('pemilik_id')
+                            ->label('Akun Pemilik')
+                            ->relationship('pemilik', 'nama')
+                            ->searchable()
+                            ->preload()
+                            ->required(),
                     ]),
             ]);
     }
@@ -53,7 +60,7 @@ class PenghuniResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('akun.nama')
+                Tables\Columns\TextColumn::make('akun.name')
                     ->label('Penghuni')
                     ->searchable()
                     ->sortable(),
@@ -65,6 +72,11 @@ class PenghuniResource extends Resource
 
                 Tables\Columns\TextColumn::make('kamar.no_kamar')
                     ->label('Kamar')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('pemilik.nama')
+                    ->label('Pemilik')
                     ->searchable()
                     ->sortable(),
 

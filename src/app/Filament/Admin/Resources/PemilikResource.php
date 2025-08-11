@@ -33,7 +33,7 @@ class PemilikResource extends Resource
                                     ->required()
                                     ->placeholder('Contoh: John Doe'),
                                 Forms\Components\TextInput::make('nomor')
-                                    ->label('Nomor Identitas')
+                                    ->label('Nomor Telepon')
                                     ->required(),
                                 Forms\Components\TextInput::make('agama')
                                     ->label('Agama')
@@ -90,7 +90,7 @@ class PemilikResource extends Resource
                     ->searchable()
                     ->copyable(),
                 Tables\Columns\TextColumn::make('nomor')
-                    ->label('Nomor ID')
+                    ->label('Nomor Telepon')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('agama')
                     ->label('Agama')

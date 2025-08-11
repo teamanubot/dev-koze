@@ -20,7 +20,7 @@ class RegisterController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:255',
-            'nomor' => 'required|string|max:50|unique:akuns,nomor',
+            'whatsapp_number' => 'required|string|max:50|unique:akuns,nomor',
             'agama' => 'required|string|max:50',
             'email' => 'required|email|unique:akuns,email',
             'tempat_lahir' => 'required|string|max:100',
@@ -55,8 +55,8 @@ class RegisterController extends Controller
 
         // OTP valid
         $akun = Akun::create([
-            'nama' => $request->nama,
-            'nomor' => $request->nomor,
+            'name' => $request->nama,
+            'nomor' => $request->whatsapp_number,
             'agama' => $request->agama,
             'email' => $request->email,
             'tempat_lahir' => $request->tempat_lahir,
@@ -65,7 +65,6 @@ class RegisterController extends Controller
             'hubungan_rekan' => $request->hubungan_rekan,
             'kendaraan' => $request->kendaraan,
             'plat_kendaraan' => $request->plat_kendaraan,
-            'verifikasi_pemilik' => 'none',
             'password' => Hash::make($request->password),
         ]);
 

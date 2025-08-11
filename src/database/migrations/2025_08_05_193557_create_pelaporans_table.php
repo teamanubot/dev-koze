@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('pelaporans', function (Blueprint $table) {
             $table->id();
             $table->foreignId('penghuni_id')->constrained('penghunis')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
             $table->enum('kategori', ['kerusakan', 'keamanan', 'kebocoran', 'lainnya']);
             $table->enum('status', ['menunggu', 'diproses', 'selesai'])->default('menunggu');
             $table->string('judul');

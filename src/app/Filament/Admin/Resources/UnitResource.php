@@ -64,8 +64,7 @@ class UnitResource extends Resource
                             ->label('Status')
                             ->options([
                                 'tersedia' => 'Tersedia',
-                                'penuh' => 'Penuh',
-                                'maintenance' => 'Maintenance',
+                                'tidak_tersedia' => 'Tidak Tersedia',
                             ])
                             ->required()
                             ->native(false),
@@ -92,12 +91,12 @@ class UnitResource extends Resource
                     ->circular()
                     ->height(50),
 
-                Tables\Columns\BadgeColumn::make('status')
+                Tables\Columns\TextColumn::make('status')
                     ->label('Status')
+                    ->badge()
                     ->colors([
                         'success' => 'tersedia',
-                        'danger' => 'penuh',
-                        'warning' => 'maintenance',
+                        'danger' => 'tidak_tersedia',
                     ])
                     ->sortable(),
 

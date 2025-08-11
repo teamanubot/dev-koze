@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('feedback', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pelaporan_id')->constrained('pelaporans')->onDelete('cascade');
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->string('pengirim')->nullable();
             $table->enum('tipe_pengirim', ['pelapor', 'admin']);
             $table->text('pesan');
             $table->timestamps();

@@ -23,7 +23,7 @@
         const minutes = String(now.getMinutes()).padStart(2, '0');
         const seconds = String(now.getSeconds()).padStart(2, '0');
 
-        const formatted = `${dayName}, ${date} ${monthName} ${year} <br> Pukul ${hours}:${minutes}:${seconds} WIB`;
+        const formatted = `${dayName}, ${date} ${monthName} ${year} <br> ${hours} : ${minutes} : ${seconds}`;
 
         document.getElementById('datetime-display').innerHTML = formatted;
     }

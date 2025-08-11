@@ -11,7 +11,7 @@
                 <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
                 <li class="nav-item"><a class="nav-link" href="#platform">Platform</a></li>
                 <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
-                <li class="nav-item"><a class="nav-link" href="#team">Tim</a></li>
+                {{-- <li class="nav-item"><a class="nav-link" href="#team">Tim</a></li> --}}
                 <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
 
                 @if (Auth::guard('akun')->check())
@@ -38,7 +38,7 @@
 <!-- Masthead -->
 <header class="masthead">
     <div class="container text-center">
-        <div class="masthead-subheading" style="color: #ffffff;">Selamat Datang di Koze Kost Management</div>
+        <div class="masthead-subheading2">Selamat Datang di Koze Kost Management</div>
         <div class="masthead-heading text-uppercase" id="datetime-display">Memuat waktu...</div>
         <a class="btn btn-primary btn-xl text-uppercase" href="#services">Selengkapnya</a>
     </div>

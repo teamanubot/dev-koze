@@ -5,104 +5,128 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Midtrans\Snap;
 use Midtrans\Config;
-use Illuminate\Support\Str;
-use App\Models\Product;
-use App\Models\Status;
-use App\Models\DataPenyewaBot;
+use App\Models\Kamar;
+use App\Models\Unit;
+use App\Models\Penghuni;
 use App\Models\PaymentTransaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use App\Mail\InvoiceMidtrans;
+use Illuminate\Support\Facades\Mail;
 
 class MidtransController extends Controller
 {
-    public function form()
+    public function form(Unit $unit, Kamar $kamar)
     {
         if (!Auth::guard('akun')->check()) {
             return redirect()->route('akun.login');
         }
 
-        $products = Product::all();
-        return view('auth.product-page', compact('products'));
+        // Form pemesanan kamar
+        return view('auth.platform-form-pemesanan', compact('unit', 'kamar'));
     }
 
     public function token(Request $request)
     {
+        // Konfigurasi Midtrans
         Config::$serverKey = config('midtrans.server_key');
-        Config::$isProduction = false;
+        Config::$isProduction = config('midtrans.is_production', false);
         Config::$isSanitized = true;
         Config::$is3ds = true;
 
-        $product = Product::findOrFail($request->product_id);
-        $orderId = 'TeamAnuBot MID-' . uniqid();
+        $kamar = Kamar::findOrFail($request->kamar_id);
+        $akun = Auth::guard('akun')->user();
+
+        $orderId = 'MID-' . strtoupper(uniqid());
 
         $params = [
             'transaction_details' => [
-                'order_id' => $orderId,
-                'gross_amount' => $product->price,
+                'order_id'     => $orderId,
+                'gross_amount' => $kamar->harga,
+            ],
+            'item_details' => [
+                [
+                    'id'       => 'kamar-' . $kamar->id,
+                    'price'    => $kamar->harga,
+                    'quantity' => 1,
+                    'name'     => 'Sewa Kamar No. ' . $kamar->no_kamar . ' - ' . $kamar->unit->nama_unit,
+                ]
             ],
             'customer_details' => [
-                'first_name' => $request->name,
-                'email' => $request->email,
-                'phone' => $request->phone,
+                'first_name' => $akun->name ?? $request->name,
+                'email'      => $akun->email ?? $request->email,
+                'phone'      => $akun->nomor ?? $request->nomor,
             ]
         ];
 
         $snapToken = Snap::getSnapToken($params);
 
-        return response()->json(['token' => $snapToken]);
+        return response()->json(['token' => $snapToken, 'order_id' => $orderId]);
     }
 
-    
     public function handleSuccess(Request $request)
     {
         $akun = Auth::guard('akun')->user();
+        if (!$akun) {
+            return response()->json(['status' => 'error', 'message' => 'User tidak ditemukan'], 401);
+        }
 
-        $product = Product::findOrFail($request->product_id);
-        $product->increment('order');
+        $kamar = Kamar::findOrFail($request->kamar_id);
 
+        // Cek apakah kamar masih tersedia
+        if ($kamar->status !== 'tersedia') {
+            return response()->json(['status' => 'error', 'message' => 'Kamar tidak tersedia'], 400);
+        }
+
+        // Update status kamar
+        $kamar->status = 'tidak_tersedia';
+        $kamar->save();
+
+        // Proses Midtrans result
         $midtrans = is_array($request->midtrans_result)
             ? $request->midtrans_result
-            : json_decode($request->midtrans_result, true) ?? $request->all();
+            : json_decode($request->midtrans_result, true);
 
-        // 1️⃣ Buat PaymentTransaction
-        $transaction = PaymentTransaction::create([
-            'akun_id'                => $akun->id, // ⬅️ Tambahkan ini!
-            'product_id'             => $product->id,
-            'midtrans_order_id'      => $midtrans['order_id'] ?? null,
-            'midtrans_transaction_id'=> $midtrans['transaction_id'] ?? null,
-            'amount'                 => $product->price,
-            'currency'               => 'IDR',
-            'payment_method'         => $midtrans['payment_type'] ?? null,
-            'transaction_status'     => $midtrans['transaction_status'] ?? 'settlement',
-            'transaction_time'       => $midtrans['transaction_time'] ?? now(),
-            'settlement_time'        => now(),
-            'expiry_time'            => now()->addDays(1),
-            'raw_response'           => json_encode($midtrans),
-        ]);
+        if (!$midtrans || !isset($midtrans['order_id'])) {
+            return response()->json(['status' => 'error', 'message' => 'Data transaksi tidak valid'], 400);
+        }
 
-        // 2️⃣ Buat Status dan sambungkan dengan transaksi
-        $status = Status::create([
-            'akun_id'                => $akun->id,
-            'nama'                   => $akun->name,
-            'whatsapp_number'        => $akun->whatsapp_number,
-            'subscription_type'      => strtolower($product->name) === 'official bot' ? 'official bot' : 'selfbot',
-            'payment_status'         => 'approved',
-            'payment_transaction_id' => $transaction->id,
-            'price'                  => $product->price,
-        ]);
+        try {
+            // Buat penghuni
+            $penghuni = Penghuni::create([
+                'akun_id'    => $akun->id,
+                'unit_id'    => $kamar->unit_id,
+                'kamar_id'   => $kamar->id,
+                'pemilik_id' => $kamar->pemilik_id,
+            ]);
 
-        // 3️⃣ Buat DataPenyewaBot
-        $waktuBeli = Carbon::now();
-        $waktuHabis = $waktuBeli->copy()->addDays(30);
+            // Simpan transaksi pembayaran
+            $paymentTransaction = PaymentTransaction::create([
+                'penghuni_id'             => $penghuni->id,
+                'midtrans_order_id'       => $midtrans['order_id'] ?? null,
+                'midtrans_transaction_id' => $midtrans['transaction_id'] ?? null,
+                'amount'                  => $kamar->harga,
+                'currency'                => 'IDR',
+                'payment_method'          => $midtrans['payment_type'] ?? null,
+                'transaction_status'      => $midtrans['transaction_status'] ?? 'settlement',
+                'transaction_time'        => $midtrans['transaction_time'] ?? now(),
+                'settlement_time'         => now(),
+                'expiry_time'             => now()->addDays(1),
+                'raw_response'            => json_encode($midtrans),
+            ]);
 
-        $penyewa = DataPenyewaBot::create([
-            'akun_id'     => $akun->id,
-            'status_id'   => $status->id,
-            'nama'        => $status->nama,
-            'jenisbot'    => $status->subscription_type,
-            'waktu_beli'  => $waktuBeli,
-            'waktu_habis' => $waktuHabis,
-        ]);
+            // Kirim email invoice
+            Mail::to($akun->email)->send(new InvoiceMidtrans($paymentTransaction));
+        } catch (\Exception $e) {
+            Log::error('Gagal memproses transaksi: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString()
+            ]);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal memproses transaksi: ' . $e->getMessage()
+            ], 500);
+        }
 
         return response()->json(['status' => 'success']);
     }

@@ -13,6 +13,7 @@ class Pelaporan extends Model
 
     protected $fillable = [
         'penghuni_id',
+        'user_id',
         'kategori',
         'status',
         'judul',
@@ -29,5 +30,10 @@ class Pelaporan extends Model
     public function feedback()
     {
         return $this->hasMany(Feedback::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

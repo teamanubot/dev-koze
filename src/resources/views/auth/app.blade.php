@@ -1,13 +1,44 @@
 <!DOCTYPE html>
 
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    @include('components.partials.head-akun')
+@hasSection('head')
+    @yield('head')
+@else
+    @include('components.partials.head') {{-- Navbar default --}}
+@endif
+
 <body>
-    @include('components.partials.nav-akun')
-    <main>
+    @hasSection('nav')
+        @yield('nav')
+    @else
+        {{-- Tidak ada navbar ditampilkan --}}
+    @endif
+    @hasSection('content')
         @yield('content')
-    </main>
-    @include('components.partials.bottom-akun')
+    @else
+        {{-- Tidak ada konten ditampilkan --}}
+    @endif
+    @hasSection('platform')
+        @yield('platform')
+    @else
+        {{-- Tidak ada produk ditampilkan --}}
+    @endif
+
+    @hasSection('bottom')
+        @yield('bottom')
+    @else
+        {{-- Tidak ada bottom ditampilkan --}}
+    @endif
+    @hasSection('footer')
+        @yield('footer')
+    @else
+        {{-- Tidak ada produk ditampilkan --}}
+    @endif
 </body>
-    @include('components.partials.script-akun')
+@hasSection('script')
+    @yield('script')
+@else
+    @include('components.partials.script') {{-- Navbar default --}}
+@endif
+
 </html>

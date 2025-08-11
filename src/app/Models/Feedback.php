@@ -13,7 +13,7 @@ class Feedback extends Model
 
     protected $fillable = [
         'pelaporan_id',
-        'user_id',
+        'pengirim', // nama pengirim, bisa diisi dengan nama akun atau admin
         'tipe_pengirim',
         'pesan',
     ];
@@ -21,7 +21,7 @@ class Feedback extends Model
     public function pelaporan()
     {
         return $this->belongsTo(Pelaporan::class);
-    }
+    }   
 
     public function user()
     {

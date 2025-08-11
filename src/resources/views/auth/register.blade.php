@@ -1,5 +1,21 @@
 @extends('auth.app')
 
+@section('head')
+    @include('components.partials.head-akun')
+@endsection
+
+@section('nav')
+    @include('components.partials.nav-akun')
+@endsection
+
+@section('bottom')
+    @include('components.partials.bottom-akun')
+@endsection
+
+@section('script')
+    @include('components.partials.script-akun')
+@endsection
+
 @section('content')
     <div x-data="{ showPassword: false, showConfirmPassword: false }"
         :style="{
@@ -141,8 +157,8 @@
 
             <div class="mb-3">
                 <label>Nama</label>
-                <input type="text" name="name" value="{{ old('name') }}" class="w-full" />
-                @error('name')
+                <input type="text" name="nama" value="{{ old('nama') }}" class="w-full" />
+                @error('nama')
                     <span class="text-red-500">{{ $message }}</span>
                 @enderror
             </div>
@@ -173,14 +189,6 @@
                 </div>
                 <small id="otp-feedback" class="otp-feedback"></small>
                 @error('otp_input')
-                    <span class="text-red-500">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="mb-3">
-                <label>Nomor Identitas</label>
-                <input type="text" name="nomor" value="{{ old('nomor') }}" class="w-full" />
-                @error('nomor')
                     <span class="text-red-500">{{ $message }}</span>
                 @enderror
             </div>

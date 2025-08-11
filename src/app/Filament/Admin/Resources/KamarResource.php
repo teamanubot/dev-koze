@@ -38,7 +38,7 @@ class KamarResource extends Resource
 
                                 Forms\Components\Select::make('unit_id')
                                     ->label('Unit')
-                                    ->relationship('unit', 'nama')
+                                    ->relationship('unit', 'nama_unit')
                                     ->searchable()
                                     ->preload()
                                     ->required(),
@@ -56,10 +56,19 @@ class KamarResource extends Resource
                         Forms\Components\FileUpload::make('image')
                             ->label('Foto Kamar')
                             ->image()
+                            ->multiple()
                             ->imageEditor()
+                            ->reorderable()
                             ->directory('kamar')
-                            ->required()
-                            ->columnSpanFull(),
+                            ->getUploadedFileNameForStorageUsing(function ($file, $component) {
+                                $imageId = str()->uuid();
+                                $unitId = $component->getContainer()->getLivewire()->data['unit_id'] ?? 'unknown';
+                                $ext = $file->getClientOriginalExtension();
+
+                                return "{$imageId}/{$unitId}-{$imageId}.{$ext}";
+                            })
+                            ->columnSpanFull()
+                            ->required(),
 
                         Forms\Components\Textarea::make('deskripsi')
                             ->label('Deskripsi')
@@ -82,8 +91,7 @@ class KamarResource extends Resource
                                     ->label('Status')
                                     ->options([
                                         'tersedia' => 'Tersedia',
-                                        'terisi' => 'Terisi',
-                                        'maintenance' => 'Maintenance',
+                                        'tidak_tersedia' => 'Tidak Tersedia',
                                     ])
                                     ->required()
                                     ->native(false),
@@ -106,7 +114,7 @@ class KamarResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\ImageColumn::make('image')
+                Tables\Columns\ImageColumn::make('image.0') // hanya gambar pertama
                     ->label('Foto')
                     ->circular()
                     ->height(50),
@@ -120,12 +128,12 @@ class KamarResource extends Resource
                     ->money('IDR', locale: 'id')
                     ->sortable(),
 
-                Tables\Columns\BadgeColumn::make('status')
+                Tables\Columns\TextColumn::make('status')
                     ->label('Status')
+                    ->badge()
                     ->colors([
                         'success' => 'tersedia',
-                        'danger' => 'terisi',
-                        'warning' => 'maintenance',
+                        'danger' => 'tidak_tersedia',
                     ])
                     ->sortable(),
 
@@ -148,6 +156,32 @@ class KamarResource extends Resource
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make()
                     ->label('Ubah'),
+                Tables\Actions\Action::make('unduh_foto')
+                    ->label('Unduh Foto')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->action(function (Kamar $record) {
+                        $fileName = "{$record->unit->nama_unit} - Kamar {$record->no_kamar}.zip";
+                        $zipPath = storage_path("app/public/{$fileName}");
+
+                        $zip = new \ZipArchive();
+
+                        if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+                            throw new \Exception("Tidak bisa membuat file ZIP: {$fileName}");
+                        }
+
+                        foreach ($record->image as $imagePath) {
+                            $fullImagePath = storage_path("app/public/{$imagePath}"); // FIXED path
+                            if (file_exists($fullImagePath)) {
+                                $zip->addFile($fullImagePath, basename($imagePath)); // simpan nama file saja
+                            }
+                        }
+
+                        $zip->close();
+
+                        return response()->download(public_path("storage/{$fileName}"))->deleteFileAfterSend();
+                    })
+                    ->visible(fn(Kamar $record) => is_array($record->image) && count($record->image) > 0)
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

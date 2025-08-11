@@ -26,14 +26,21 @@ class PelaporanResource extends Resource
                 Forms\Components\Section::make('Detail Pelaporan')
                     ->schema([
                         Forms\Components\Select::make('penghuni_id')
-                            ->label('Nama Penghuni')
-                            ->options(
-                                \App\Models\Penghuni::with('akun')->get()->pluck('akun.nama', 'id')
-                            )
                             ->label('Penghuni')
-                            ->searchable()
-                            ->preload()
+                            ->options(
+                                \App\Models\Penghuni::with('akun')->get()->pluck('akun.name', 'id')
+                            )
+                            ->preload() // untuk memuat seluruh opsi langsung (bukan async/load on scroll)
                             ->required(),
+
+                        Forms\Components\Select::make('user_id')
+                            ->label('Penerima Laporan')
+                            ->options(
+                                \App\Models\User::whereHas('roles', function ($query) {
+                                    $query->where('guard_name', 'web');
+                                })->pluck('name', 'id')
+                            )
+                            ->preload(),
 
                         Forms\Components\Select::make('kategori')
                             ->options([
@@ -80,15 +87,20 @@ class PelaporanResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('penghuni.akun.nama')
+                Tables\Columns\TextColumn::make('penghuni.akun.name')
                     ->label('Penghuni')
+                    ->searchable()
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('user.name')
+                    ->label('Penerima Laporan')
                     ->searchable()
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('kategori')
                     ->label('Kategori')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'kerusakan' => 'danger',
                         'kebersihan' => 'info',
                         'fasilitas' => 'warning',
@@ -98,7 +110,7 @@ class PelaporanResource extends Resource
                 Tables\Columns\TextColumn::make('status')
                     ->label('Status')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'menunggu' => 'gray',
                         'diproses' => 'warning',
                         'selesai' => 'success',
@@ -136,6 +148,39 @@ class PelaporanResource extends Resource
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make()
                     ->label('Ubah'),
+                Tables\Actions\Action::make('terima')
+                    ->label('Terima')
+                    ->requiresConfirmation()
+                    ->modalHeading('Konfirmasi Terima Laporan')
+                    ->modalDescription('Apakah Anda yakin ingin menerima laporan ini? Ini akan mengubah status menjadi *diproses* dan menetapkan Anda sebagai penerima.')
+                    ->modalSubmitActionLabel('Ya, Terima')
+                    ->modalCancelActionLabel('Batal')
+                    ->icon('heroicon-o-check-circle')
+                    ->color('primary')
+                    ->visible(fn($record) => $record->status === 'menunggu')
+                    ->action(function ($record) {
+                        $record->update([
+                            'user_id' => filament()->auth()->user()?->id,
+                            'status' => 'diproses',
+                        ]);
+                    }),
+
+                // Tombol SELESAI
+                Tables\Actions\Action::make('selesai')
+                    ->label('Selesai')
+                    ->requiresConfirmation()
+                    ->modalHeading('Selesaikan Laporan')
+                    ->modalDescription('Yakin laporan ini sudah selesai ditangani? Tindakan ini tidak dapat dibatalkan.')
+                    ->modalSubmitActionLabel('Tandai Selesai')
+                    ->modalCancelActionLabel('Batal')
+                    ->icon('heroicon-o-check-badge')
+                    ->color('success')
+                    ->visible(fn($record) => $record->status === 'diproses')
+                    ->action(function ($record) {
+                        $record->update([
+                            'status' => 'selesai',
+                        ]);
+                    }),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

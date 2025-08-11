@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('akuns', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
+            $table->string('name');
             $table->string('nomor');
             $table->string('agama');
             $table->string('email')->unique();
@@ -23,7 +23,6 @@ return new class extends Migration
             $table->enum('hubungan_rekan', ['orangtua', 'teman', 'saudara', 'lainnya']);
             $table->enum('kendaraan', ['punya', 'tidak punya']);
             $table->string('plat_kendaraan')->nullable();
-            $table->enum('verifikasi_pemilik', ['terverifikasi', 'none'])->default('none');
             $table->string('password');
             $table->timestamps();
         });

@@ -15,6 +15,7 @@ class Penghuni extends Model
         'akun_id',
         'unit_id',
         'kamar_id',
+        'pemilik_id',
     ];
 
     public function akun()
@@ -35,5 +36,10 @@ class Penghuni extends Model
     public function pelaporans()
     {
         return $this->hasMany(Pelaporan::class);
+    }
+
+    public function pemilik()
+    {
+        return $this->belongsTo(Pemilik::class);
     }
 }

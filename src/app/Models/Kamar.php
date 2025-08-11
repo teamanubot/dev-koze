@@ -21,6 +21,10 @@ class Kamar extends Model
         'status',
     ];
 
+    protected $casts = [
+        'image' => 'array',
+    ];
+
     public function unit()
     {
         return $this->belongsTo(Unit::class);

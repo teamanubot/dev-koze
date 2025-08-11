@@ -1,9 +1,17 @@
+@section('nav')
+    @include('components.partials.nav')
+@endsection
+
 @section('platform')
     @include('components.partials.platform')
 @endsection
 
 @section('footer')
     @include('components.partials.footer')
+@endsection
+
+@section('bottom')
+    @include('components.partials.bottom')
 @endsection
 
 <main>

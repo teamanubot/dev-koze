@@ -30,13 +30,11 @@ class FeedbackResource extends Resource
                             ->searchable()
                             ->required(),
 
-                        Forms\Components\Select::make('user_id')
-                            ->label('Pengirim (Opsional)')
-                            ->relationship('user', 'name')
-                            ->searchable()
-                            ->preload()
-                            ->placeholder('Anonim / Sistem')
-                            ->nullable(),
+                        Forms\Components\Textarea::make('pengirim')
+                            ->label('Pengirim')
+                            ->required()
+                            ->columnSpanFull()
+                            ->rows(4),
 
                         Forms\Components\Select::make('tipe_pengirim')
                             ->label('Tipe Pengirim')
@@ -65,9 +63,8 @@ class FeedbackResource extends Resource
                     ->limit(30)
                     ->searchable(),
 
-                Tables\Columns\TextColumn::make('user.name')
-                    ->label('Pengirim')
-                    ->default('Anonim'),
+                Tables\Columns\TextColumn::make('pengirim')
+                    ->label('Pengirim'),
 
                 Tables\Columns\BadgeColumn::make('tipe_pengirim')
                     ->label('Tipe')

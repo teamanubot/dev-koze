@@ -97,7 +97,7 @@
     </div>
 </section>
 
-<!-- Team-->
+{{-- <!-- Team-->
 <section class="page-section bg-light" id="team">
     <div class="container">
         <div class="text-center">
@@ -152,7 +152,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> --}}
 {{-- <!-- Clients-->
 <div class="py-5">
     <div class="container">

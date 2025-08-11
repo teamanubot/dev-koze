@@ -18,7 +18,7 @@
               Temukan kost ideal dengan cepat dan mudah. Jelajahi berbagai pilihan kost sesuai lokasi, budget, dan fasilitas favoritmu.
             </p>
           </div>
-          <a href="/penyewa" class="btn btn-warning mt-2">Jelajahi Tempat Kost</a>
+          <a href="/unit" class="btn btn-warning mt-2">Jelajahi Tempat Kost</a>
         </div>
       </div>
 
@@ -32,7 +32,7 @@
               Kelola dan pasarkan properti kost Anda dalam satu platform. Tingkatkan visibilitas, atur penyewa, dan pantau performa kost Anda dengan mudah.
             </p>
           </div>
-          <a href="/pemilik" class="btn btn-warning mt-2">Kelola Kost Anda</a>
+          <a href="#" class="btn btn-warning mt-2">Kelola Kost Anda</a>
         </div>
       </div>
     </div>

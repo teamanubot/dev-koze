@@ -13,7 +13,7 @@ class FeedbackSeeder extends Seeder
     {
         Feedback::create([
             'pelaporan_id' => Pelaporan::first()->id,
-            'user_id' => User::first()->id,
+            'pengirim' => User::first()->name,
             'tipe_pengirim' => 'admin',
             'pesan' => 'done ya gaess',
         ]);

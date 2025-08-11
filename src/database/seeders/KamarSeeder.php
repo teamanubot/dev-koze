@@ -15,7 +15,6 @@ class KamarSeeder extends Seeder
         Kamar::create([
             'pemilik_id' => $unit->pemilik_id,
             'unit_id' => $unit->id,
-            'image' => 'kamar1.jpg',
             'no_kamar' => 'A1',
             'deskripsi' => 'Kamar luas dengan jendela menghadap timur.',
             'harga' => 1000000,
@@ -25,7 +24,6 @@ class KamarSeeder extends Seeder
         Kamar::create([
             'pemilik_id' => $unit->pemilik_id,
             'unit_id' => $unit->id,
-            'image' => 'kamar2.jpg',
             'no_kamar' => 'A2',
             'deskripsi' => 'Kamar luas dengan jendela menghadap timur.',
             'harga' => 1000000,

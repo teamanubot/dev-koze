@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('akun_id')->constrained('akuns')->onDelete('cascade');
             $table->foreignId('unit_id')->constrained('units')->onDelete('cascade');
             $table->foreignId('kamar_id')->constrained('kamars')->onDelete('cascade');
+            $table->foreignId('pemilik_id')->constrained('pemiliks')->onDelete('cascade');
             $table->timestamps();
         });
     }

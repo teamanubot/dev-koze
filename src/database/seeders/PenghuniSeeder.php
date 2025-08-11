@@ -16,6 +16,7 @@ class PenghuniSeeder extends Seeder
             'akun_id' => Akun::first()->id,
             'unit_id' => Unit::first()->id,
             'kamar_id' => Kamar::first()->id,
+            'pemilik_id' => Akun::first()->id,
         ]);
     }
 }

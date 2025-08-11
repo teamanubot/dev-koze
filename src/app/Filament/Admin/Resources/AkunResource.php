@@ -29,12 +29,12 @@ class AkunResource extends Resource
                     ->schema([
                         Forms\Components\Grid::make(2)
                             ->schema([
-                                Forms\Components\TextInput::make('nama')
+                                Forms\Components\TextInput::make('name')
                                     ->label('Nama Lengkap')
                                     ->required()
                                     ->placeholder('Masukkan nama lengkap'),
                                 Forms\Components\TextInput::make('nomor')
-                                    ->label('Nomor Identitas')
+                                    ->label('Nomor Telepon')
                                     ->required(),
                                 Forms\Components\TextInput::make('agama')
                                     ->label('Agama')
@@ -101,7 +101,7 @@ class AkunResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('nama')
+                Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable()
                     ->label('Nama'),
@@ -110,18 +110,12 @@ class AkunResource extends Resource
                     ->copyable()
                     ->label('Email'),
                 Tables\Columns\TextColumn::make('nomor')
-                    ->label('Nomor ID')
+                    ->label('Nomor Telepon')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('tanggal_lahir')
                     ->date('d M Y')
                     ->sortable()
                     ->label('Tgl Lahir'),
-                Tables\Columns\BadgeColumn::make('verifikasi_pemilik')
-                    ->colors([
-                        'success' => 'Terverifikasi',
-                        'danger' => fn ($state): bool => $state !== 'Terverifikasi',
-                    ])
-                    ->label('Status Pemilik'),
                 Tables\Columns\TextColumn::make('kendaraan')
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('plat_kendaraan')

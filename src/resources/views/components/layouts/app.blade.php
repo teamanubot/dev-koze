@@ -11,7 +11,7 @@
     @hasSection('nav')
         @yield('nav')
     @else
-        @include('components.partials.nav') {{-- Navbar default --}}
+        {{-- Tidak ada navbar ditampilkan --}}
     @endif
     {{ $slot }}
     @hasSection('platform')
@@ -23,7 +23,7 @@
     @hasSection('bottom')
         @yield('bottom')
     @else
-        @include('components.partials.bottom') {{-- Navbar default --}}
+        {{-- Tidak ada bottom ditampilkan --}}
     @endif
     @hasSection('footer')
         @yield('footer')
