@@ -16,6 +16,10 @@
     @include('components.partials.bottom-platform')
 @endsection
 
+@section('script')
+    @include('components.partials.script-platform-detail')
+@endsection
+
 @section('content')
     @if (!Auth::guard('akun')->check())
         <div class="alert alert-warning text-center">
@@ -115,79 +119,3 @@
         </script>
     @endif
 @endsection
-
-<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}">
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        document.querySelectorAll('.btn-sewa').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const kamarId = btn.dataset.kamarId;
-                const name = btn.dataset.nama;
-                const email = btn.dataset.email;
-                const nomor = btn.dataset.nomor;
-
-                fetch("{{ route('midtrans.token') }}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                        },
-                        body: JSON.stringify({
-                            kamar_id: kamarId,
-                            name: name,
-                            email: email,
-                            nomor: nomor
-                        })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.token) {
-                            snap.pay(data.token, {
-                                onSuccess: function(result) {
-                                    fetch("{{ route('midtrans.success') }}", {
-                                            method: "POST",
-                                            headers: {
-                                                "Content-Type": "application/json",
-                                                "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                                            },
-                                            body: JSON.stringify({
-                                                kamar_id: kamarId,
-                                                midtrans_result: result
-                                            })
-                                        })
-                                        .then(res => res.json())
-                                        .then(response => {
-                                            if (response.status ===
-                                                'success') {
-                                                alert(
-                                                    'Pembayaran berhasil!');
-                                                window.location.reload();
-                                            } else {
-                                                alert(
-                                                    'Terjadi kesalahan saat menyimpan data.');
-                                            }
-                                        });
-                                },
-                                onPending: function(result) {
-                                    alert("Menunggu pembayaran.");
-                                },
-                                onError: function(result) {
-                                    alert("Pembayaran gagal.");
-                                },
-                                onClose: function() {
-                                    alert("Transaksi dibatalkan.");
-                                }
-                            });
-                        } else {
-                            alert('Gagal mendapatkan Snap Token.');
-                        }
-                    })
-                    .catch(error => {
-                        console.error(error);
-                        alert("Terjadi kesalahan koneksi.");
-                    });
-            });
-        });
-    });
-</script>

@@ -13,14 +13,17 @@ return new class extends Migration
     {
         Schema::create('pemiliks', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
+            $table->string('name');
+            $table->string('nik')->unique();
             $table->string('nomor');
-            $table->string('agama');
+            $table->string('alamat')->nullable();
             $table->string('email')->unique();
-            $table->string('tempat_lahir');
-            $table->date('tanggal_lahir');
-            $table->string('kontak_rekan');
-            $table->enum('hubungan_rekan', ['orangtua', 'teman', 'saudara', 'lainnya']);
+            $table->string('image')->nullable();
+            $table->string('agama')->nullable();
+            $table->string('tempat_lahir')->nullable();
+            $table->date('tanggal_lahir')->nullable();
+            $table->enum('bank', ['bca', 'bni', 'bri', 'mandiri'])->nullable();
+            $table->string('norek')->nullable();
             $table->string('password');
             $table->timestamps();
         });

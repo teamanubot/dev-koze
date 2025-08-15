@@ -31,7 +31,7 @@ class KamarResource extends Resource
                             ->schema([
                                 Forms\Components\Select::make('pemilik_id')
                                     ->label('Pemilik')
-                                    ->relationship('pemilik', 'nama')
+                                    ->relationship('pemilik', 'name')
                                     ->searchable()
                                     ->preload()
                                     ->required(),
@@ -104,7 +104,7 @@ class KamarResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('pemilik.nama')
+                Tables\Columns\TextColumn::make('pemilik.name')
                     ->label('Pemilik')
                     ->searchable()
                     ->sortable(),

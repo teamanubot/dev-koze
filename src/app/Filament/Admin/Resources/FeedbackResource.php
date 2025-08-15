@@ -9,6 +9,8 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
+
 
 class FeedbackResource extends Resource
 {
@@ -26,15 +28,17 @@ class FeedbackResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('pelaporan_id')
                             ->label('Terkait Laporan')
-                            ->relationship('pelaporan', 'judul')
-                            ->searchable()
+                            ->options(
+                                \App\Models\Pelaporan::where('status', 'diproses')
+                                    ->where('penerima', Auth::guard('web')->user()->name)
+                                    ->pluck('judul', 'id')
+                            )
                             ->required(),
-
                         Forms\Components\Textarea::make('pengirim')
                             ->label('Pengirim')
-                            ->required()
-                            ->columnSpanFull()
-                            ->rows(4),
+                            ->default(fn() => Auth::guard('web')->user()?->name)
+                            ->disabled()
+                            ->dehydrated(true),
 
                         Forms\Components\Select::make('tipe_pengirim')
                             ->label('Tipe Pengirim')
@@ -42,7 +46,9 @@ class FeedbackResource extends Resource
                                 'admin' => 'Admin',
                                 'penghuni' => 'Penghuni',
                             ])
-                            ->required(),
+                            ->default('admin')
+                            ->disabled()
+                            ->dehydrated(true),
 
                         Forms\Components\Textarea::make('pesan')
                             ->label('Pesan Balasan')

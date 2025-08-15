@@ -13,7 +13,7 @@ class Pelaporan extends Model
 
     protected $fillable = [
         'penghuni_id',
-        'user_id',
+        'penerima',
         'kategori',
         'status',
         'judul',

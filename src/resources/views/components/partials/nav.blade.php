@@ -16,8 +16,20 @@
 
                 @if (Auth::guard('akun')->check())
                     <li class="nav-item d-flex align-items-center nav-akun ms-lg-3">
-                        <span class="text-white me-2 small">Halo, {{ Auth::guard('akun')->user()->name }}&nbsp; </span>
-                        <form method="POST" action="{{ route('akun.logout') }}">
+                        <span class="me-2 small">
+                            <span class="halo-text">Halo, {{ Auth::guard('akun')->user()->name }}</span>&nbsp;
+                        </span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                        </form>
+                    </li>
+                @elseif (Auth::guard('pemilik')->check())
+                    <li class="nav-item d-flex align-items-center nav-akun ms-lg-3">
+                        <span class="me-2 small">
+                            <span class="halo-text">Halo, {{ Auth::guard('akun')->user()->name }}</span>&nbsp;
+                        </span>
+                        <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
                         </form>
@@ -28,6 +40,7 @@
                         <a class="btn btn-outline-light btn-sm me-2" href="{{ route('akun.register') }}">Daftar Akun</a>
                     </li>
                 @endif
+
 
             </ul>
         </div>

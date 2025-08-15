@@ -10,7 +10,13 @@ class LandingController extends Controller
 {
     public function index()
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
 
@@ -20,7 +26,13 @@ class LandingController extends Controller
 
     public function showUnit(Unit $unit)
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
 
@@ -30,7 +42,13 @@ class LandingController extends Controller
 
     public function myUnits()
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
 

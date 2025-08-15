@@ -50,6 +50,6 @@ class Akun extends Authenticatable
 
     public function getFilamentName(): string
     {
-        return $this->nama   ?? $this->email; // atau field lain yang kamu punya
+        return $this->nama ?? $this->email; // atau field lain yang kamu punya
     }
 }

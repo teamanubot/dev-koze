@@ -47,16 +47,24 @@ Route::post('/get-midtrans-token', [MidtransController::class, 'token'])->name('
 Route::post('/midtrans-success', [MidtransController::class, 'handleSuccess'])->name('midtrans.success');
 Route::post('/midtrans/webhook', [MidtransController::class, 'webhook'])->name('midtrans.webhook');
 
-Route::post('/logout-akun', function () {
-    Auth::guard('akun')->logout();
+Route::post('/logout', function () {
+    if (Auth::guard('pemilik')->check()) {
+        Auth::guard('pemilik')->logout();
+    } elseif (Auth::guard('akun')->check()) {
+        Auth::guard('akun')->logout();
+    }
     return redirect('/');
-})->name('akun.logout');
+})->name('logout');
 
-Route::middleware('auth:akun')->group(function () {
-    Route::get('/profil', function () {
-        return view('/'); // contoh halaman setelah login
-    })->name('akun.profil');
-});
+Route::get('/profil', function () {
+    if (Auth::guard('akun')->check()) {
+        return view('unit');
+    } elseif (Auth::guard('pemilik')->check()) {
+        return view('pemilik');
+    } else {
+        return redirect('/login');
+    }
+})->name('profil');
 
 Route::get('/pengaduan', [PengaduanController::class, 'index'])->name('pengaduan.index');
 Route::get('/pengaduan/create', [PengaduanController::class, 'create'])->name('pengaduan.create');

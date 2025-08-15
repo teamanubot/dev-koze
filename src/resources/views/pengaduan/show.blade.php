@@ -30,7 +30,7 @@
                 // Mapping warna badge berdasarkan status
                 $statusColors = [
                     'menunggu' => 'bg-warning text-dark', // kuning terang + teks gelap
-                    'diproses' => 'bg-info text-white', // biru muda (beda dari primary)
+                    'diproses' => 'bg-info text-dark', // biru muda (beda dari primary)
                     'selesai' => 'bg-success text-white', // hijau
                 ];
                 $statusLower = strtolower($pelaporan->status);
@@ -39,7 +39,7 @@
 
             <h4 class="mb-4 fw-bold">
                 {{ $pelaporan->judul }}
-                <span class="badge {{ $statusColors[strtolower($pelaporan       ->status)] ?? 'bg-secondary text-white' }}">
+                <span class="badge {{ $statusColors[strtolower($pelaporan->status)] ?? 'bg-secondary text-white' }}">
                     {{ ucfirst($pelaporan->status) }}
                 </span>
             </h4>
@@ -123,32 +123,30 @@
 
                             let imageHtml = '';
 
-                            // Jika pesan punya image dari API
                             if (msg.image) {
-                                let imgSrc = `/storage/${msg.image}`;
-                                imageHtml = `<img src="${imgSrc}" alt="Gambar Pelaporan"
-                                    class="img-thumbnail mb-2 chat-image"
-                                    style="max-width:150px; cursor:pointer;"
-                                    onclick="previewImage('${imgSrc}')">`;
+                                imageHtml = `<img src="${msg.image}" alt="Gambar"
+                                class="img-thumbnail mb-2 chat-image"
+                                style="max-width:150px; cursor:pointer;"
+                                onclick="previewImage('${msg.image}')">`;
                             }
 
-                            // Jika pesan pertama & tidak ada msg.image tapi laporan punya image
                             if (!msg.image && index === 0 && "{{ $pelaporan->image }}") {
                                 let imgSrc = `{{ asset('storage/' . $pelaporan->image) }}`;
                                 imageHtml = `<img src="${imgSrc}" alt="Gambar Pelaporan"
-                                    class="img-thumbnail mb-2 chat-image"
-                                    style="max-width:150px; cursor:pointer;"
-                                    onclick="previewImage('${imgSrc}')">`;
+                                            class="img-thumbnail mb-2 chat-image"
+                                            style="max-width:150px; cursor:pointer;"
+                                            onclick="previewImage('${imgSrc}')">`;
                             }
 
                             chatBox.innerHTML += `
-                    <div class="d-flex mb-3 ${alignment}">
-                        <div class="px-3 py-2 rounded-4 shadow-sm" style="max-width:75%; ${bubbleStyle}">
-                            ${imageHtml}
-                            <div>${msg.pesan}</div>
-                        </div>
-                    </div>
-                `;
+                                <div class="d-flex mb-3 ${alignment}">
+                                    <div class="px-3 py-2 rounded-4 shadow-sm" style="max-width:75%; ${bubbleStyle}">
+                                        <small style="display:block; font-weight:bold; margin-bottom:4px;">${msg.pengirim}</small>
+                                        ${imageHtml}
+                                        <div>${msg.pesan}</div>
+                                    </div>
+                                </div>
+                            `;
                         });
 
                         chatBox.scrollTop = chatBox.scrollHeight;

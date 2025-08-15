@@ -45,6 +45,11 @@ return [
             'driver' => 'session',
             'provider' => 'akuns',
         ],
+
+        'pemilik' => [
+            'driver' => 'session',
+            'provider' => 'pemiliks',
+        ],
     ],
 
     /*
@@ -73,6 +78,11 @@ return [
         'akuns' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\Akun::class),
+        ],
+
+        'pemiliks' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', App\Models\Pemilik::class),
         ],
 
         // 'users' => [

@@ -12,9 +12,16 @@ class PengaduanController extends Controller
 {
     public function index(Request $request)
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
+
 
         /** @var \App\Models\Akun $akun */
         $akun = Auth::guard('akun')->user();
@@ -44,9 +51,16 @@ class PengaduanController extends Controller
 
     public function create()
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
+
         /** @var \App\Models\Akun $akun */
         $akun = Auth::guard('akun')->user();
 
@@ -60,9 +74,16 @@ class PengaduanController extends Controller
 
     public function store(Request $request)
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
+
         /** @var \App\Models\Akun $akun */
         $akun = Auth::guard('akun')->user();
 
@@ -107,13 +128,17 @@ class PengaduanController extends Controller
 
     public function show(Pelaporan $pelaporan)
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
+
         $akun = Auth::guard('akun')->user();
-        if (!Auth::guard('akun')->check()) {
-            return redirect()->route('akun.login');
-        }
 
         // Cegah lihat laporan milik orang lain
         if ($pelaporan->penghuni->akun_id !== $akun->id) {
@@ -126,9 +151,16 @@ class PengaduanController extends Controller
 
     public function sendMessage(Request $request, Pelaporan $pelaporan)
     {
+        if (Auth::guard('pemilik')->check()) {
+            // pemilik login → redirect ke home (atau dashboard pemilik)
+            return redirect()->route('home');
+        }
+
         if (!Auth::guard('akun')->check()) {
+            // bukan pemilik, bukan akun → redirect ke login
             return redirect()->route('akun.login');
         }
+
         $akun = Auth::guard('akun')->user();
 
         if ($pelaporan->penghuni->akun_id !== $akun->id) {
@@ -156,17 +188,17 @@ class PengaduanController extends Controller
             abort(403, 'Anda tidak memiliki akses.');
         }
 
-        // Ambil semua feedback urut berdasarkan waktu
         $messages = $pelaporan->feedback()
             ->orderBy('created_at')
             ->get()
             ->map(function ($msg) {
                 return [
-                    'id'         => $msg->id,
-                    'pesan'      => $msg->pesan,
+                    'id'            => $msg->id,
+                    'pengirim'      => $msg->pengirim, // Tambahin nama pengirim
+                    'pesan'         => $msg->pesan,
                     'tipe_pengirim' => $msg->tipe_pengirim,
-                    'image'      => $msg->image ? asset('storage/' . $msg->image) : null, // kirim URL full
-                    'created_at' => $msg->created_at->format('Y-m-d H:i:s'),
+                    'image'         => $msg->image ? asset('storage/' . $msg->image) : null,
+                    'created_at'    => $msg->created_at->format('Y-m-d H:i:s'),
                 ];
             });
 

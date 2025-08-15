@@ -27,7 +27,7 @@ class UnitResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('pemilik_id')
                             ->label('Pemilik')
-                            ->relationship('pemilik', 'nama')
+                            ->relationship('pemilik', 'name')
                             ->searchable()
                             ->preload()
                             ->required(),
@@ -81,7 +81,7 @@ class UnitResource extends Resource
                     ->sortable()
                     ->label('Nama Unit'),
 
-                Tables\Columns\TextColumn::make('pemilik.nama')
+                Tables\Columns\TextColumn::make('pemilik.name')
                     ->label('Pemilik')
                     ->searchable()
                     ->sortable(),

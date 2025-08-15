@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Filament\Facades\Filament;
 
 class PelaporanResource extends Resource
 {
@@ -33,12 +34,14 @@ class PelaporanResource extends Resource
                             ->preload() // untuk memuat seluruh opsi langsung (bukan async/load on scroll)
                             ->required(),
 
-                        Forms\Components\Select::make('user_id')
+                        Forms\Components\Select::make('penerima')
                             ->label('Penerima Laporan')
                             ->options(
                                 \App\Models\User::whereHas('roles', function ($query) {
                                     $query->where('guard_name', 'web');
-                                })->pluck('name', 'id')
+                                })
+                                    ->pluck('name', 'name') // key & value sama-sama nama
+                                    ->toArray()
                             )
                             ->preload(),
 
@@ -92,7 +95,7 @@ class PelaporanResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('user.name')
+                Tables\Columns\TextColumn::make('penerima')
                     ->label('Penerima Laporan')
                     ->searchable()
                     ->sortable(),
@@ -160,7 +163,7 @@ class PelaporanResource extends Resource
                     ->visible(fn($record) => $record->status === 'menunggu')
                     ->action(function ($record) {
                         $record->update([
-                            'user_id' => filament()->auth()->user()?->id,
+                            'penerima' => Filament::auth()->user()->name,
                             'status' => 'diproses',
                         ]);
                     }),

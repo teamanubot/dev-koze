@@ -13,12 +13,7 @@
 @endsection
 
 @section('content')
-    @if (!Auth::guard('akun')->check())
-        <div class="alert alert-warning text-center">
-            Anda harus <a href="{{ route('akun.login') }}">login terlebih dahulu</a>
-            untuk mengakses form ini.
-        </div>
-    @else
+    @if (Auth::guard('akun')->check())
         <div class="container" id="list-unit">
             <br>
             <h2 class="section-heading text-center">List Unit</h2>
@@ -53,6 +48,11 @@
                     </div>
                 @endforeach
             </div>
+        </div>  
+    @else
+        <div class="alert alert-warning text-center">
+            Anda harus <a href="{{ route('akun.login') }}">login terlebih dahulu</a>
+            untuk mengakses form ini.
         </div>
     @endif
 @endsection

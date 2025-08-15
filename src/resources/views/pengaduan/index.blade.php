@@ -71,7 +71,7 @@
                                         @php
                                             $statusColors = [
                                                 'menunggu' => 'bg-warning text-dark', // kuning terang + teks gelap
-                                                'diproses' => 'bg-info text-white', // biru muda (beda dari primary)
+                                                'diproses' => 'bg-info text-dark', // biru muda (beda dari primary)
                                                 'selesai' => 'bg-success text-white', // hijau
                                             ];
                                         @endphp

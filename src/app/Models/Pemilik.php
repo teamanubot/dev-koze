@@ -11,16 +11,20 @@ class Pemilik extends Authenticatable
     use Notifiable, HasFactory;
 
     protected $table = 'pemiliks';
+    protected $guard = 'pemilik';
 
     protected $fillable = [
-        'nama',
+        'name',
+        'nik',
         'nomor',
-        'agama',
+        'alamat',
         'email',
+        'image',
+        'agama',
         'tempat_lahir',
         'tanggal_lahir',
-        'kontak_rekan',
-        'hubungan_rekan',
+        'bank',
+        'norek',
         'password',
     ];
 
@@ -37,5 +41,10 @@ class Pemilik extends Authenticatable
     public function kamars()
     {
         return $this->hasMany(Kamar::class);
+    }
+
+    public function getFilamentName(): string
+    {
+        return $this->nama ?? $this->email; // atau field lain yang kamu punya
     }
 }

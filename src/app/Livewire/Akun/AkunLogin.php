@@ -23,11 +23,21 @@ class AkunLogin extends Component
             'password' => $this->password,
         ];
 
+        // Coba login guard 'akun' dulu
         if (Auth::guard('akun')->attempt($credentials)) {
             session()->regenerate();
-            return redirect('/');
+            activity()->log('Login');
+            return redirect('/unit'); // redirect akun
         }
 
+        // Jika gagal, coba login guard 'pemilik'
+        if (Auth::guard('pemilik')->attempt($credentials)) {
+            session()->regenerate();
+            activity()->log('Login');
+            return redirect('/pemilik'); // redirect pemilik
+        }
+
+        // Jika keduanya gagal
         $this->addError('email', 'Email atau password salah.');
     }
 
