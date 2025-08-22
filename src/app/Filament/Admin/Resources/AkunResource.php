@@ -73,7 +73,7 @@ class AkunResource extends Resource
                         Forms\Components\Grid::make(2)
                             ->schema([
                                 Forms\Components\TextInput::make('kendaraan')
-                                    ->label('Jenis Kendaraan')
+                                    ->label('Kepemilikan Kendaraan')
                                     ->required(),
                                 Forms\Components\TextInput::make('plat_kendaraan')
                                     ->label('Plat Nomor')

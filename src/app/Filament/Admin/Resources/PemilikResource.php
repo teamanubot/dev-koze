@@ -35,7 +35,7 @@ class PemilikResource extends Resource
                     ->description('Data lengkap pemilik akun')
                     ->schema([
                         Grid::make(2)->schema([
-                            TextInput::make('nama')
+                            TextInput::make('name')
                                 ->label('Nama Lengkap')
                                 ->required()
                                 ->placeholder('Contoh: John Doe'),

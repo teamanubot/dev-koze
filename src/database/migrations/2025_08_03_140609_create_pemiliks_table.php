@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('agama')->nullable();
             $table->string('tempat_lahir')->nullable();
             $table->date('tanggal_lahir')->nullable();
-            $table->enum('bank', ['bca', 'bni', 'bri', 'mandiri'])->nullable();
+            $table->string('bank')->nullable();
             $table->string('norek')->nullable();
             $table->string('password');
             $table->timestamps();

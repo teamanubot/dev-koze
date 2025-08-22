@@ -244,15 +244,15 @@
                     <label>Kepemilikan Kendaraan</label>
                     <select name="kendaraan" class="w-full" x-model="kendaraan">
                         <option value="" selected disabled>Pilih</option>
-                        <option value="punya">Punya</option>
-                        <option value="tidak punya">Tidak Punya</option>
+                        <option value="memiliki">Memiliki</option>
+                        <option value="tidak memiliki">Tidak Memiliki</option>
                     </select>
                     @error('kendaraan')
                         <span class="text-red-500">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="mb-3" x-show="kendaraan === 'punya'" x-transition>
+                <div class="mb-3" x-show="kendaraan === 'memiliki'" x-transition>
                     <label>Plat Kendaraan</label>
                     <input type="text" name="plat_kendaraan" value="{{ old('plat_kendaraan') }}" class="w-full" />
                     @error('plat_kendaraan')

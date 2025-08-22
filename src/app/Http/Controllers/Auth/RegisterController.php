@@ -27,7 +27,7 @@ class RegisterController extends Controller
             'tanggal_lahir' => 'required|date',
             'kontak_rekan' => 'required|string|max:20',
             'hubungan_rekan' => 'required|in:orangtua,teman,saudara,lainnya',
-            'kendaraan' => 'required|in:punya,tidak punya',
+            'kendaraan' => 'required|in:memiliki,tidak memiliki',
             'plat_kendaraan' => 'nullable|string|max:20',
             'password' => 'required|string|min:6|confirmed',
             'otp_input' => 'required|numeric',
